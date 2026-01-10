@@ -21,7 +21,9 @@ and fit the same distribution families via SciPy or custom MLE routines.
   [variance gamma (VG)](https://en.wikipedia.org/wiki/Variance-gamma_distribution),
   [normal-inverse Gaussian (NIG)](https://en.wikipedia.org/wiki/Normal-inverse_Gaussian_distribution),
   [CGMY/tempered stable](https://en.wikipedia.org/wiki/Financial_models_with_long-tailed_distributions_and_volatility_clustering),
-  [Natural Exponential Family - Generalized Hyperbolic Secant (NEF–GHS)](https://www.statistik.rw.fau.de/files/2016/03/d0042a.pdf), generalized/secant hyperbolic (GSH/SGSH), skew‑t, skew normal,
+  [Natural Exponential Family - Generalized Hyperbolic Secant (NEF–GHS)](https://www.statistik.rw.fau.de/files/2016/03/d0042a.pdf), generalized/secant hyperbolic (GSH/SGSH),
+  [skew‑t (Jones–Faddy)](https://onlinelibrary.wiley.com/doi/abs/10.1111/1467-9868.00401),
+  [skew normal](https://en.wikipedia.org/wiki/Skew_normal_distribution),
   asymmetric Laplace, noncentral t, etc. (Many of these lack Wikipedia entries,
   so see the code for references.)
 - **Option pricing**: numeric integration of payoffs under the specified
