@@ -28,14 +28,14 @@ def main() -> None:
     s0 = 100.0 # initial stock price
     r = 0.03 # risk-free rate
     q = 0.00 # dividend yield
-    t = 0.08 # time to expiration in years
+    t = 1.0 # time to expiration in years
     sigma = 0.20 # annualized volatility
     quad_limit = 1000 # cap adaptive quad integrations to keep slow densities tractable
     sqrt_t = math.sqrt(t)
     disc_r = math.exp(-r * t)
     disc_q = math.exp(-q * t)
 
-    max_dist = 5 # None # max number of probability distributions to study -- set to None for no max
+    max_dist = 3 # None # max number of probability distributions to study -- set to None for no max
     strike_min = 70.0
     strike_count = 61
     strike_step = 1.0
@@ -74,15 +74,15 @@ def main() -> None:
     cgmy_shapes = [(1.0, 5.0, 5.0, 0.1), (0.9, 1.0, 2.0, 0.1), (0.7, 1.8, 11.4, 1.15)]
     requested = [
          "normal",
-         "hypsecant",
-         "logistic",
-         "laplace",
          "hyperbolic",
+         "nig",
+         "hypsecant",
+         "laplace",
+         "logistic",
          "johnsonsu",
          "tukeylambda",
          "champernowne",
          "ged",
-         "nig",
          "vg",
          "gh",
          "nefghs",
@@ -459,6 +459,9 @@ def main() -> None:
             strikes,
             filtered_vols,
             [labels[i] for i in indices],
+            s0,
+            t,
+            sigma,
             outfile=PLOT_IMPLIED_VOLS_FILE,
         )
 
