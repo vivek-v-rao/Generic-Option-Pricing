@@ -21,7 +21,7 @@ implemented in this project.
 | NEF-GHS | 4 (μ, scale, κ, θ) | No | θ | Heavy, log-sech-like tails |
 | GSH | 3 (μ, scale, t) | Yes | None | Tails controlled by t (excess varies) |
 | SGSH | 4 (μ, scale, t, skew) | No | skew | Same as GSH |
-| Skew normal | 3 (shape, loc, scale) | No | shape | Kurtosis near 3 |
+| Skew normal | 3 (shape, loc, scale) | No | shape | Excess kurtosis near 0 |
 | Skew-t (Jones–Faddy) | 4 (a, b, loc, scale) | No | (a−b) | Heavy tails; excess depends on a,b |
 | Asymmetric Laplace | 3 (κ, loc, scale) | No | κ | Heavy exponential tails (excess 3 regardless of κ) |
 | Noncentral t | 3 (df, nc, scale) | No | nc | Heavy algebraic tails (excess finite for df>4) |
