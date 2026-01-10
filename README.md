@@ -97,7 +97,7 @@ different fitting combinations (e.g., include `"skew_normal"` to fit
   2. Adding their pricing logic to `option_pricing.py`.
   3. Registering them in `xnonnormal_option_prices.py`’s `requested` builder.
 
-## License & status
+## Status
 
 This is an exploratory research tool rather than production code. Numerical
 integration tolerances, parameter grids, and plotting defaults are tuned for
@@ -105,4 +105,4 @@ robustness but can be slow for very heavy-tailed densities—feel free to adjust
 `quad_limit`, strike grids, or distribution lists as needed.
 
 Contributions and suggestions for additional distributions or calibration
-methods are welcome!
+methods are welcome.
