@@ -22,10 +22,9 @@ and fit the same distribution families via SciPy or custom MLE routines.
   [normal-inverse Gaussian (NIG)](https://en.wikipedia.org/wiki/Normal-inverse_Gaussian_distribution),
   [CGMY/tempered stable](https://en.wikipedia.org/wiki/Financial_models_with_long-tailed_distributions_and_volatility_clustering),
   [Natural Exponential Family - Generalized Hyperbolic Secant (NEF–GHS)](https://www.statistik.rw.fau.de/files/2016/03/d0042a.pdf), generalized/secant hyperbolic (GSH/SGSH),
-  [skew‑t (Jones–Faddy)](https://onlinelibrary.wiley.com/doi/abs/10.1111/1467-9868.00401),
+  [skew‑t (Jones–Faddy)](https://www.pp.rhul.ac.uk/~cowan/stat/skew_t_jones_and_faddy.pdf),
   [skew normal](https://en.wikipedia.org/wiki/Skew_normal_distribution),
-  asymmetric Laplace, noncentral t, etc. (Many of these lack Wikipedia entries,
-  so see the code for references.)
+  [asymmetric Laplace](https://en.wikipedia.org/wiki/Asymmetric_Laplace_distribution), [noncentral t](https://en.wikipedia.org/wiki/Noncentral_t-distribution),, etc.
 - **Option pricing**: numeric integration of payoffs under the specified
   log-return density with consistent risk-neutral drifts and variance matching.
 - **Implied vols**: converts the resulting call (or put/straddle via parity)
