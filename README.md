@@ -102,4 +102,4 @@ robustness but can be slow for very heavy-tailed densities—feel free to adjust
 `quad_limit`, strike grids, or distribution lists as needed.
 
 Contributions and suggestions for additional distributions or calibration
-methods are welcome!
+methods are welcome.
