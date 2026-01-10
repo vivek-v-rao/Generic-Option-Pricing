@@ -9,11 +9,21 @@ and fit the same distribution families via SciPy or custom MLE routines.
 
 ## Highlights
 
-- **Distribution catalog**: normal, logistic, Laplace, hyperbolic secant,
-  Champernowne, generalized error (GED), Johnson SU, Tukey lambda, hyperbolic,
-  generalized hyperbolic (GH), variance gamma (VG), NIG, CGMY, NEF–GHS,
-  generalized/secant hyperbolic (GSH/SGSH), skew-t, skew normal, asymmetric
-  Laplace, plus others added over time.
+- **Distribution catalog**: normal, [logistic](https://en.wikipedia.org/wiki/Logistic_distribution),
+  [Laplace (double exponential)](https://en.wikipedia.org/wiki/Laplace_distribution),
+  [hyperbolic secant](https://en.wikipedia.org/wiki/Hyperbolic_secant_distribution),
+  [Champernowne](https://en.wikipedia.org/wiki/Champernowne_distribution),
+  [generalized error (GED)](https://en.wikipedia.org/wiki/Generalized_normal_distribution),
+  [Johnson SU](https://en.wikipedia.org/wiki/Johnson%27s_SU-distribution),
+  [Tukey lambda](https://en.wikipedia.org/wiki/Tukey_lambda_distribution),
+  [hyperbolic](https://en.wikipedia.org/wiki/Hyperbolic_distribution),
+  [generalized hyperbolic (GH)](https://en.wikipedia.org/wiki/Generalized_hyperbolic_distribution),
+  [variance gamma (VG)](https://en.wikipedia.org/wiki/Variance_gamma_distribution),
+  [normal-inverse Gaussian (NIG)](https://en.wikipedia.org/wiki/Normal-inverse_Gaussian_distribution),
+  [CGMY/tempered stable](https://en.wikipedia.org/wiki/Tempered_stable_distribution),
+  NEF–GHS, generalized/secant hyperbolic (GSH/SGSH), skew‑t, skew normal,
+  asymmetric Laplace, noncentral t, etc. (Many of these lack Wikipedia entries,
+  so see the code for references.)
 - **Option pricing**: numeric integration of payoffs under the specified
   log-return density with consistent risk-neutral drifts and variance matching.
 - **Implied vols**: converts the resulting call (or put/straddle via parity)
@@ -97,7 +107,7 @@ different fitting combinations (e.g., include `"skew_normal"` to fit
   2. Adding their pricing logic to `option_pricing.py`.
   3. Registering them in `xnonnormal_option_prices.py`’s `requested` builder.
 
-## Status
+## License & status
 
 This is an exploratory research tool rather than production code. Numerical
 integration tolerances, parameter grids, and plotting defaults are tuned for
@@ -105,4 +115,4 @@ robustness but can be slow for very heavy-tailed densities—feel free to adjust
 `quad_limit`, strike grids, or distribution lists as needed.
 
 Contributions and suggestions for additional distributions or calibration
-methods are welcome.
+methods are welcome!
