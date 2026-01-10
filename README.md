@@ -24,8 +24,9 @@ and fit the same distribution families via SciPy or custom MLE routines.
   [Natural Exponential Family - Generalized Hyperbolic Secant (NEF–GHS)](https://www.statistik.rw.fau.de/files/2016/03/d0042a.pdf), generalized/secant hyperbolic (GSH/SGSH),
   [skew‑t (Jones–Faddy)](https://www.pp.rhul.ac.uk/~cowan/stat/skew_t_jones_and_faddy.pdf),
   [skew normal](https://en.wikipedia.org/wiki/Skew_normal_distribution),
-  [asymmetric Laplace](https://en.wikipedia.org/wiki/Asymmetric_Laplace_distribution), [noncentral t](https://en.wikipedia.org/wiki/Noncentral_t-distribution), etc. (See [`distributions.md`](distributions.md) for a table summarizing parameters, symmetry, and tail behavior
-and [`other_projects.md`](other_projects.md) for related projects.)
+  [asymmetric Laplace](https://en.wikipedia.org/wiki/Asymmetric_Laplace_distribution), [noncentral t](https://en.wikipedia.org/wiki/Noncentral_t-distribution), etc.
+See [`distributions.md`](distributions.md) for a table summarizing parameters, symmetry, and tail behavior, [`papers.md`](papers.md)
+for research on pricing options with these distributions, and [`other_projects.md`](other_projects.md) for related projects.
 - **Option pricing**: numeric integration of payoffs under the specified
   log-return density with consistent risk-neutral drifts and variance matching.
 - **Implied vols**: converts the resulting call (or put/straddle via parity)
