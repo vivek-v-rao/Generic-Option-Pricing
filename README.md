@@ -20,7 +20,7 @@ and fit the same distribution families via SciPy or custom MLE routines.
   [generalized hyperbolic (GH)](https://en.wikipedia.org/wiki/Generalized_hyperbolic_distribution),
   [variance gamma (VG)](https://en.wikipedia.org/wiki/Variance-gamma_distribution),
   [normal-inverse Gaussian (NIG)](https://en.wikipedia.org/wiki/Normal-inverse_Gaussian_distribution),
-  [CGMY/tempered stable](https://en.wikipedia.org/wiki/Tempered_stable_distribution),
+  [CGMY/tempered stable](https://en.wikipedia.org/wiki/Financial_models_with_long-tailed_distributions_and_volatility_clustering),
   NEF–GHS, generalized/secant hyperbolic (GSH/SGSH), skew‑t, skew normal,
   asymmetric Laplace, noncentral t, etc. (Many of these lack Wikipedia entries,
   so see the code for references.)
