@@ -18,7 +18,7 @@ and fit the same distribution families via SciPy or custom MLE routines.
   [Tukey lambda](https://en.wikipedia.org/wiki/Tukey_lambda_distribution),
   [hyperbolic](https://en.wikipedia.org/wiki/Hyperbolic_distribution),
   [generalized hyperbolic (GH)](https://en.wikipedia.org/wiki/Generalized_hyperbolic_distribution),
-  [variance gamma (VG)](https://en.wikipedia.org/wiki/Variance_gamma_distribution),
+  [variance gamma (VG)](https://en.wikipedia.org/wiki/Variance-gamma_distribution),
   [normal-inverse Gaussian (NIG)](https://en.wikipedia.org/wiki/Normal-inverse_Gaussian_distribution),
   [CGMY/tempered stable](https://en.wikipedia.org/wiki/Tempered_stable_distribution),
   NEF–GHS, generalized/secant hyperbolic (GSH/SGSH), skew‑t, skew normal,
