@@ -1,11 +1,12 @@
 # Non-Normal Option Pricing Playground
 
 `xnonnormal_option_prices.py` is a self-contained comparison harness that
-computes European option prices, Black–Scholes implied volatilities, and
-distribution moments when the terminal **log-price** follows many different
-parametric families rather than the usual normal law. It also includes
-`xfit_distributions.py` plus `fit_distributions.py`, which can simulate data
-and fit the same distribution families via SciPy or custom MLE routines.
+computes European option prices (call/put/straddle), Black–Scholes implied
+volatilities, and distribution moments when the terminal **log-price** or
+**price** follows many different parametric families rather than the usual
+normal law. `xfit_distributions.py` plus `fit_distributions.py` simulate data
+from a configurable Gaussian mixture and fit several of the same families via
+SciPy or bespoke MLE routines, saving fit diagnostics to CSV/PNG.
 
 ## Highlights
 
@@ -24,11 +25,19 @@ and fit the same distribution families via SciPy or custom MLE routines.
   [Natural Exponential Family - Generalized Hyperbolic Secant (NEF–GHS)](https://www.statistik.rw.fau.de/files/2016/03/d0042a.pdf), generalized/secant hyperbolic (GSH/SGSH),
   [skew‑t (Jones–Faddy)](https://www.pp.rhul.ac.uk/~cowan/stat/skew_t_jones_and_faddy.pdf),
   [skew normal](https://en.wikipedia.org/wiki/Skew_normal_distribution),
-  [asymmetric Laplace](https://en.wikipedia.org/wiki/Asymmetric_Laplace_distribution), [noncentral t](https://en.wikipedia.org/wiki/Noncentral_t-distribution), etc.
+  [asymmetric Laplace](https://en.wikipedia.org/wiki/Asymmetric_Laplace_distribution), [noncentral t](https://en.wikipedia.org/wiki/Noncentral_t-distribution), Student t, etc.
 See [`distributions.md`](distributions.md) for a table summarizing parameters, symmetry, and tail behavior, [`papers.md`](papers.md)
 for research on pricing options with these distributions, and [`other_projects.md`](other_projects.md) for related projects.
 - **Option pricing**: numeric integration of payoffs under the specified
-  log-return density with consistent risk-neutral drifts and variance matching.
+  density with consistent risk-neutral drifts and variance matching. The driver
+  defaults to pricing a straddle and back-solving the equivalent call price via
+  parity (use `option_type` to switch among `"c"`, `"p"`, or `"straddle"`).
+- **Log-return vs. price mode**: set `log_price_mode`/`log_price` to `False`
+  (the default in `xnonnormal_option_prices.py`) to treat the requested family
+  as a terminal-price distribution; the code currently supports normal,
+  lognormal, Laplace, logistic, hypsecant, Champernowne, Tukey lambda, Weibull,
+  generalized gamma, GB2, GED, Johnson SU, Student t, skew-t, noncentral t,
+  CGMY, NIG, VG, GH, NEF-GHS, and the GSH/SGSH families in this mode.
 - **Implied vols**: converts the resulting call (or put/straddle via parity)
   back to a Black–Scholes implied volatility using `scipy.optimize.brentq`.
 - **Diagnostics**: tables of prices, implied vols, log-return and terminal-price
@@ -58,27 +67,33 @@ Pandas, SciPy, and Matplotlib.)*
 python xnonnormal_option_prices.py
 ```
 
-Key settings live near the top of the file:
+Key settings (all at the top of the file, no CLI flags yet):
 
-- `s0`, `r`, `q`, `t`, `sigma`: original underlying parameters.
-- `requested`: list of distribution families to include (e.g.,
-  `["normal", "vg", "gh"]`).
-- Distribution-specific parameter lists (`vg_thetas`, `gh_shapes`, etc.) control
-  which variants are priced.
+- `s0`, `r`, `q`, `t`, `sigma`: market inputs.
+- `option_type`: `"c"`, `"p"`, or `"straddle"` (default is `"straddle"`).
+- `requested`: list of distribution families to study
+  (e.g. `["normal", "hypsecant", "vg"]`); set `max_dist` to truncate the list.
+- Distribution-specific parameter grids such as `vg_thetas`, `gh_shapes`,
+  `sgsh_shapes`, etc.
+- `strike_min/max/step` and `strike_table_stride` (set stride to `0` to hide
+  strike-by-strike tables and just emit summary statistics).
+- `log_price_mode` toggles log-return vs. direct price densities.
 - `PLOT_*` and CSV constants control whether prices/vols are printed, plotted,
-  or saved.
+  or saved (`option_prices.csv`, `implied_vols.csv`, `density.png`, `vol.png`).
+- `print_iv_stats` optionally summarizes implied-vol curvature stats by
+  distribution.
 
-The script prints:
+Each run prints:
 
-1. A price table by strike and distribution.
-2. An implied-volatility table.
-3. Log-return and terminal-price moment tables.
-4. Optional warnings for distributions that could not be calibrated.
+1. Optional price and implied-volatility tables (depending on
+   `strike_table_stride`).
+2. Log-return or terminal-price moment tables (matching `log_price_mode`).
+3. A "Terminal price moments" block (always shown).
+4. Diagnostics for any distributions that failed calibration/integration.
 
 If `PLOT_*` filenames are set, density/volatility curves are saved instead of
-shown. Implied-vol statistics (mean/std/min/max + curvature energy) are also
-written to CSV for further analysis. An example implied-vol plot generated by
-the script is shown below:
+shown. CSV files use the same labels as the console tables for easy filtering.
+An example implied-vol plot generated by the script is shown below:
 
 ![Implied volatility comparison](vol.png)
 
@@ -88,18 +103,25 @@ the script is shown below:
 python xfit_distributions.py
 ```
 
-That script:
+Workflow (matching the current script defaults):
 
-1. Simulates mixture data.
-2. Fits each distribution listed in `candidates`.
-3. Logs fit quality (log-likelihood, KS stats, parameters, fit time).
-4. Writes a `fit_summary.csv` table with parameter names, density moments,
-   number of fitted parameters, and timing.
-5. Saves an optional density overlay plot (`fit_densities.png` by default).
+1. Simulates `nobs = 1000` draws from a two-component Gaussian mixture
+   `[(0.1, -0.3, 3.0), (0.9, 0.3, 1.0)]`.
+2. Prints descriptive statistics for the sample.
+3. Fits each distribution listed in `candidates`
+   (`["normal", "skew_normal", "gsh", "sgsh", "t", "nct"]` by default) via
+   `fit_distribution`.
+4. Logs per-fit metrics (log-likelihood, KS statistic/p-value, parameter count,
+   timing, and parameter estimates).
+5. Saves `fit_summary.csv` with standardized columns
+   (`distribution`, `scipy_name`, `loglike`, `mean_density`, …, `params`,
+   `param_names`) plus `fit_densities.png` comparing the empirical histogram,
+   ground-truth mixture, and each fitted pdf.
 
-You can adjust `nobs`, mixture components, or the `candidates` list to explore
-different fitting combinations (e.g., include `"skew_normal"` to fit
-`scipy.stats.skewnorm`).
+Tweak `nobs`, `components`, `candidates`, or `DENSITY_PLOT_FILE` to explore
+other scenarios. Custom fitters registered in `fit_distributions.py`’s
+`CUSTOM_FITTERS` dictionary (CGMY, GSH, SGSH, NEF–GHS, VG, etc.) can be added
+to the `candidates` list as needed.
 
 ## Custom distributions and extensions
 
